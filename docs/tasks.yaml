@@ -1,0 +1,48 @@
+tasks:
+  - id: FW-API-001
+    title: "CRUD de regras"
+    area: "API"
+    status: "pendente"
+    steps:
+      - criar modelos e schemas
+      - expor endpoints GET/POST/DELETE
+      - validar parâmetros (chain, action, proto, ip, porta)
+      - testes de unidade e integração
+    done_when: "OpenAPI documenta e testes passam"
+
+  - id: FW-AGENT-001
+    title: "Aplicar regra via iptables"
+    area: "Agent"
+    status: "pendente"
+    steps:
+      - gerar comando a partir da regra
+      - suportar dry-run e apply
+      - retorno estruturado (ok, output)
+    done_when: "dry-run e apply funcionam e retornam status"
+
+  - id: FW-WEB-001
+    title: "UI de regras"
+    area: "Web"
+    status: "pendente"
+    steps:
+      - lista, criação e aplicação de regra
+      - feedback de dry-run
+    done_when: "CRUD visual opera e chama API"
+
+  - id: FW-SEC-001
+    title: "Autenticação e RBAC"
+    area: "API"
+    status: "pendente"
+    steps:
+      - JWT com escopos (admin, auditor)
+      - rate limiting e audit log
+    done_when: "rotas protegidas e trilha de auditoria"
+
+  - id: FW-CI-001
+    title: "CI pipelines"
+    area: "DevOps"
+    status: "pendente"
+    steps:
+      - lint + testes para api/agent/web
+      - build docker em PR
+    done_when: "CI verde em PRs"
